@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>จำลองการประกอบคอมพิวเตอร์</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;500;600&family=Sarabun:wght@300;400;500&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1><i class="fas fa-desktop"></i> จำลองการประกอบคอมพิวเตอร์</h1>
+            <p class="subtitle">เลือกอุปกรณ์คอมพิวเตอร์และตรวจสอบความเข้ากันได้</p>
+        </header>
+
+        <div class="main-content">
+            <div class="selection-panel">
+                <h2><i class="fas fa-list"></i> เลือกอุปกรณ์คอมพิวเตอร์</h2>
+                
+                <!-- ส่วนเลือก CPU -->
+                <div class="component-section">
+                    <h3><i class="fas fa-microchip"></i> 1. หน่วยประมวลผลกลาง (CPU)</h3>
+                    <div class="component-grid" id="cpu-options">
+                        <!-- ตัวเลือก CPU จะถูกเพิ่มโดย JavaScript -->
+                    </div>
+                </div>
+                
+                <!-- ส่วนเลือก Mainboard -->
+                <div class="component-section">
+                    <h3><i class="fas fa-server"></i> 2. เมนบอร์ด (Mainboard)</h3>
+                    <div class="component-grid" id="mainboard-options">
+                        <!-- ตัวเลือก Mainboard จะถูกเพิ่มโดย JavaScript -->
+                    </div>
+                </div>
+                
+                <!-- ส่วนเลือก RAM -->
+                <div class="component-section">
+                    <h3><i class="fas fa-memory"></i> 3. หน่วยความจำ (RAM)</h3>
+                    <div class="component-grid" id="ram-options">
+                        <!-- ตัวเลือก RAM จะถูกเพิ่มโดย JavaScript -->
+                    </div>
+                </div>
+                
+                <!-- ส่วนเลือก GPU -->
+                <div class="component-section">
+                    <h3><i class="fas fa-gamepad"></i> 4. การ์ดแสดงผล (GPU)</h3>
+                    <div class="component-grid" id="gpu-options">
+                        <!-- ตัวเลือก GPU จะถูกเพิ่มโดย JavaScript -->
+                    </div>
+                </div>
+                
+                <!-- ส่วนเลือก PSU -->
+                <div class="component-section">
+                    <h3><i class="fas fa-plug"></i> 5. หน่วยจ่ายไฟ (PSU)</h3>
+                    <div class="component-grid" id="psu-options">
+                        <!-- ตัวเลือก PSU จะถูกเพิ่มโดย JavaScript -->
+                    </div>
+                </div>
+                
+                <div class="action-buttons">
+                    <button id="check-compatibility" class="btn-primary">
+                        <i class="fas fa-check-circle"></i> ตรวจสอบความเข้ากันได้
+                    </button>
+                    <button id="reset-selection" class="btn-secondary">
+                        <i class="fas fa-redo"></i> ล้างการเลือกทั้งหมด
+                    </button>
+                </div>
+            </div>
+            
+            <div class="result-panel">
+                <h2><i class="fas fa-clipboard-check"></i> ผลการตรวจสอบ</h2>
+                
+                <!-- ส่วนแสดงอุปกรณ์ที่เลือก -->
+                <div class="selected-components">
+                    <h3><i class="fas fa-check-square"></i> อุปกรณ์ที่เลือก</h3>
+                    <div class="selected-list">
+                        <div class="selected-item" id="selected-cpu">
+                            <strong>CPU:</strong> <span class="placeholder">ยังไม่ได้เลือก</span>
+                        </div>
+                        <div class="selected-item" id="selected-mainboard">
+                            <strong>Mainboard:</strong> <span class="placeholder">ยังไม่ได้เลือก</span>
+                        </div>
+                        <div class="selected-item" id="selected-ram">
+                            <strong>RAM:</strong> <span class="placeholder">ยังไม่ได้เลือก</span>
+                        </div>
+                        <div class="selected-item" id="selected-gpu">
+                            <strong>GPU:</strong> <span class="placeholder">ยังไม่ได้เลือก</span>
+                        </div>
+                        <div class="selected-item" id="selected-psu">
+                            <strong>PSU:</strong> <span class="placeholder">ยังไม่ได้เลือก</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- ส่วนแสดงผลการตรวจสอบ -->
+                <div class="compatibility-result">
+                    <h3><i class="fas fa-search"></i> ผลการตรวจสอบความเข้ากันได้</h3>
+                    <div id="result-message" class="result-placeholder">
+                        <p>กดปุ่ม "ตรวจสอบความเข้ากันได้" เพื่อเริ่มการตรวจสอบ</p>
+                    </div>
+                    
+                    <div id="compatibility-details" class="details-container">
+                        <!-- รายละเอียดการตรวจสอบจะแสดงที่นี่ -->
+                    </div>
+                </div>
+                
+                <!-- ส่วนสรุปและคำแนะนำ -->
+                <div class="summary-section">
+                    <h3><i class="fas fa-lightbulb"></i> คำแนะนำสำหรับผู้เริ่มต้น</h3>
+                    <ul class="tips-list">
+                        <li>ตรวจสอบซ็อกเก็ต CPU ว่าตรงกับเมนบอร์ด</li>
+                        <li>ตรวจสอบประเภท RAM ว่าตรงกับเมนบอร์ด (DDR4, DDR5)</li>
+                        <li>ตรวจสอบว่าพาวเวอร์ซัพพลายมีกำลังไฟเพียงพอ</li>
+                        <li>ตรวจสอบว่าการ์ดแสดงผลมีช่องต่อที่เมนบอร์ดรองรับ</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+        
+        <footer>
+            <p>เว็บแอปพลิเคชันจำลองการประกอบคอมพิวเตอร์ - สำหรับการศึกษา</p>
+            <p class="footer-note">ข้อมูลอุปกรณ์เป็นข้อมูลตัวอย่างสำหรับการเรียนรู้</p>
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
